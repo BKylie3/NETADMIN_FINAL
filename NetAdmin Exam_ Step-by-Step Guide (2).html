@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NetAdmin Exam: Step-by-Step Guide</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#16222e;--mut:#526273;--rule:#d0d8e1;--acc:#0b5cad;--accs:#e3eefa;--ok:#17753f;--okt:#e1f3e8;--code:#0d2031;--codeink:#dfe9f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a141d;--card:#101e2b;--ink:#e5ecf3;--mut:#9bafc0;--rule:#233649;--acc:#7ab8ff;--accs:#12283f;--ok:#5fd68f;--okt:#0f2e1e;--code:#06101a}}
+:root[data-theme=dark]{--bg:#0a141d;--card:#101e2b;--ink:#e5ecf3;--mut:#9bafc0;--rule:#233649;--acc:#7ab8ff;--accs:#12283f;--ok:#5fd68f;--okt:#0f2e1e;--code:#06101a}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--rule);padding:10px 14px}
+h1{font-size:1.05rem;margin:0 0 6px}.bar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
+.meta{font-size:.85rem;color:var(--mut);margin-top:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:var(--bg)}
+.chip{flex:none;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:16px;padding:4px 11px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.chip.dn{border-color:var(--ok)}.chip:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:860px;margin:0 auto;padding:10px 14px 90px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:20px 22px;margin-bottom:14px}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.who label{font-size:.8rem;color:var(--mut);display:block}.who input{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink)}
+.stg{color:var(--mut);font-size:.85rem;margin:0}h2{margin:2px 0 10px;font-size:1.35rem;line-height:1.25}
+.pre{margin:10px 0 0}.pre b{font-size:.82rem;color:var(--mut)}
+pre{background:var(--code);color:var(--codeink);border-radius:6px;padding:12px 14px;overflow-x:auto;font:.86rem/1.5 ui-monospace,Consolas,Menlo,monospace;margin:4px 0}
+.cp{font:inherit;font-size:.8rem;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:5px;padding:2px 9px;cursor:pointer;margin-bottom:2px}
+.prove{background:var(--okt);border-left:4px solid var(--ok);border-radius:0 5px 5px 0;padding:10px 14px;margin-top:14px}
+.dn-row{display:flex;gap:8px;align-items:center;margin-top:16px;padding:10px 12px;background:var(--accs);border-radius:6px;font-weight:600}.dn-row input{width:20px;height:20px}
+nav.pn{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--rule);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center}
+nav button{font:inherit;font-weight:600;padding:9px 22px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}nav button.sec{background:transparent;color:var(--acc)}nav button:disabled{opacity:.4;cursor:not-allowed}
+.tip{font-size:.85rem;color:var(--mut)}p{margin:0 0 .8em}
+</style></head><body>
+<header><h1>NetAdmin Exam: AUCA Bank Wireless Network</h1><div class="bar"><i id="bf"></i></div><div class="meta"><span id="cnt"></span><span>Deadline: Mon 16 Nov 2026, 11:59 PM</span></div></header>
+<div class="chips" id="chips"></div>
+<main>
+<div class="card"><div class="who"><div><label>Student ID</label><input id="i_id" value="28344"></div><div><label>First name</label><input id="i_f" placeholder="firstname"></div><div><label>Surname</label><input id="i_l" placeholder="surname"></div></div><p class="tip" style="margin:8px 0 0">Every command below fills itself from these three boxes. Check the ID is correct first.</p></div>
+<div class="card" id="step"></div>
+</main>
+<nav class="pn"><button class="sec" id="bk">Back</button><button id="nx">Next step</button></nav>
+<script>
+var ID="{I}";
+function C(a){return a}
+var S=[
+["0 Prepare",[
+["Open and save the file","Open the supplied .pka in Packet Tracer 8.2.2 or above. Read the whole topology before touching anything. Then File, Save As with this exact name:",[["File name","{PKA}"]]],
+["Compare every link","Check each cable against the exam tables. Green means up. Amber for 30 seconds is normal, so use fast-forward. Fix wrong or missing cables, but never delete a device.",[["Backbone","CORE-1 Gi0/1 - Router Gi0/0 (straight)\nCORE-1 Gi0/2 - ACC-1 Gi0/2 (cross)\nACC-1 Gi0/1 - ACC-2 Gi0/1 (cross)\nRouter Gi1/0 - CORE-2 Gi0/2 (straight)\nCORE-2 Gi0/1 - ACC-3 Gi0/1 (cross)\nACC-3 Gi0/2 - SYS Gi0/2 (cross)\nACC-3 Fa0/24 - ACC-4 Fa0/24 (cross)"],["Access points","IT-AP: ACC-1 Fa0/1-2\nHR-AP: ACC-1 Fa0/3-4\nFIN-AP: ACC-2 Fa0/5-6\nSALES-AP: ACC-2 Fa0/7-8\nCSD-AP: ACC-3 Fa0/1-2\nRISK-AP: ACC-4 Fa0/1-2\nLEGAL-AP: ACC-4 Fa0/3-4"],["Servers on SYS","DHCP Fa0/1-2, WLC Fa0/3-4, DNS Fa0/5-6, WEB Fa0/7-8,\nSYSLOG Fa0/9-10, NET-CONTROLLER Fa0/11-12, AD-DC Fa0/13-14"]]],
+["Edit the title label","Change REG. NUMBER in the title label to your Student ID, for example:",[["Label","{I} BANK NETWORK - 2K26"]]],
+["Test your recording setup","Set up OBS, Zoom, Teams or Game Bar. Record 30 seconds: your face in picture-in-picture, your voice, and zoomed Packet Tracer text that is readable.","", "File name matches. Links green. Test clip has readable text and clear audio."]
+]],
+["1 Names",[
+["Router and switch hostnames","On each of the 8 devices open the CLI and set the hostname. Do the router first:",[["Router","enable\nconfigure terminal\nhostname {I}-Router\nend\nwrite memory"],["Each switch (change the name per device)","enable\nconfigure terminal\nhostname {I}-CORE-1\nend\nwrite memory"],["Names for the other six","CORE-SWC-2 -> {I}-CORE-2\nACCESS-SWC1 -> {I}-ACC-1\nACCESS-SWC2 -> {I}-ACC-2\nACCESS-SWC3 -> {I}-ACC-3\nACCESS-SWC4 -> {I}-ACC-4\nSYS-SWC -> {I}-SYS"]]],
+["Display Names of the same 8 devices","Config tab, Global, Settings, Display Name. Type the same value as the hostname so the label under the icon matches."],
+["Display Names of APs and servers","Plain names only, no Student ID. APs: IT-AP, HR-AP, FIN-AP, SALES-AP, CSD-AP, RISK-AP, LEGAL-AP. Servers: DHCP-SERVER, WLC, DNS-SERVER, WEB-SERVER, SYSLOG-SERVER, NETWORK-CONTROLLER, AD-DC-SERVER. Leave laptop labels alone.","","CLI prompt shows {I}-CORE-1# etc. show cdp neighbors lists the new names."]
+]],
+["2 Trunks",[
+["Lower half trunks","Both ends of every link must be trunks. If the dot1q line is rejected on a 2960, skip it.",[["CORE-1 (Gi0/1 and Gi0/2)","interface range g0/1-2\n switchport trunk encapsulation dot1q\n switchport mode trunk"],["ACC-1 (Gi0/1 and Gi0/2)","interface range g0/1-2\n switchport mode trunk"],["ACC-2 (Gi0/1)","interface g0/1\n switchport mode trunk"]]],
+["Upper half trunks","",[["CORE-2 (Gi0/1 and Gi0/2)","interface range g0/1-2\n switchport trunk encapsulation dot1q\n switchport mode trunk"],["ACC-3 (Gi0/1, Gi0/2, Fa0/24)","interface range g0/1-2\n switchport mode trunk\ninterface fa0/24\n switchport mode trunk"],["ACC-4 (Fa0/24)","interface fa0/24\n switchport mode trunk"],["SYS (Gi0/2)","interface g0/2\n switchport mode trunk"]],"show interfaces trunk lists every trunk port on both ends. show cdp neighbors matches the backbone table."]
+]],
+["3 VTP and VLANs",[
+["CORE-1: VTP server and 5 VLANs","Create VLANs only here and on CORE-2. Never on a client.",[["CORE-1","vtp version 2\nvtp mode server\nvtp domain NETADMIN-LOWER\nvtp password {I}#NetAdmin-f26\nvlan 10\n name IT-NET\nvlan 20\n name HR-NET\nvlan 30\n name FIN-NET\nvlan 40\n name SALES-NET\nvlan 99\n name MGMT-NET"]]],
+["CORE-2: VTP server and 11 VLANs","",[["CORE-2","vtp version 2\nvtp mode server\nvtp domain NETADMIN-UPPER\nvtp password {I}#NetAdmin-f26\nvlan 2\n name DHCP-SYS\nvlan 3\n name EMAIL-SYS\nvlan 4\n name DNS-SYS\nvlan 5\n name WEB-SYS\nvlan 6\n name SYSLOG-SYS\nvlan 7\n name APP-SYS\nvlan 8\n name AD_DC-SYS\nvlan 60\n name CSD-NET\nvlan 70\n name RISK-NET\nvlan 80\n name LEGAL-NET\nvlan 99\n name MGMT-NET"]]],
+["Client switches","Lower clients: ACC-1, ACC-2 use NETADMIN-LOWER. Upper clients: ACC-3, ACC-4, SYS use NETADMIN-UPPER.",[["Lower client","vtp version 2\nvtp mode client\nvtp domain NETADMIN-LOWER\nvtp password {I}#NetAdmin-f26"],["Upper client","vtp version 2\nvtp mode client\nvtp domain NETADMIN-UPPER\nvtp password {I}#NetAdmin-f26"]],"show vtp status shows the right mode and domain. show vlan brief on a client shows your VLAN names. Stuck with old VLANs? Change the domain to anything and back, to reset the revision number."],
+["Assign access ports (only after VLANs arrived)","Set each range to access mode and its VLAN. Repeat the pair of lines per row.",[["Template","interface range fa0/1-2\n switchport mode access\n switchport access vlan 10"],["Plan","ACC-1: Fa0/1-2 VLAN 10, Fa0/3-4 VLAN 20\nACC-2: Fa0/5-6 VLAN 30, Fa0/7-8 VLAN 40\nACC-3: Fa0/1-2 VLAN 60\nACC-4: Fa0/1-2 VLAN 70, Fa0/3-4 VLAN 80\nSYS: Fa0/1-2 V2, Fa0/3-4 V3, Fa0/5-6 V4, Fa0/7-8 V5,\n     Fa0/9-10 V6, Fa0/11-12 V7, Fa0/13-14 V8"]],"show vlan brief on each switch lists the APs and servers under their own VLAN."]
+]],
+["4 Router",[
+["Lower half (Gi0/0)","On the router:",[["Router","interface g0/0\n no shutdown\ninterface g0/0.10\n encapsulation dot1Q 10\n ip address 10.10.10.1 255.255.255.0\ninterface g0/0.20\n encapsulation dot1Q 20\n ip address 10.10.20.1 255.255.255.0\ninterface g0/0.30\n encapsulation dot1Q 30\n ip address 10.10.30.1 255.255.255.0\ninterface g0/0.40\n encapsulation dot1Q 40\n ip address 10.10.40.1 255.255.255.0\ninterface g0/0.99\n encapsulation dot1Q 99\n ip address 172.16.1.1 255.255.255.0"]]],
+["Upper half (Gi1/0), systems","",[["Router","interface g1/0\n no shutdown\ninterface g1/0.2\n encapsulation dot1Q 2\n ip address 192.168.2.1 255.255.255.252\ninterface g1/0.3\n encapsulation dot1Q 3\n ip address 192.168.3.1 255.255.255.252\ninterface g1/0.4\n encapsulation dot1Q 4\n ip address 192.168.4.1 255.255.255.252\ninterface g1/0.5\n encapsulation dot1Q 5\n ip address 192.168.5.1 255.255.255.252\ninterface g1/0.6\n encapsulation dot1Q 6\n ip address 192.168.6.1 255.255.255.252\ninterface g1/0.7\n encapsulation dot1Q 7\n ip address 192.168.7.1 255.255.255.252\ninterface g1/0.8\n encapsulation dot1Q 8\n ip address 192.168.8.1 255.255.255.252"]]],
+["Upper half, departments with relay, and management","Helper address only on .60, .70, .80.",[["Router","interface g1/0.60\n encapsulation dot1Q 60\n ip address 192.168.60.1 255.255.255.0\n ip helper-address 192.168.2.2\ninterface g1/0.70\n encapsulation dot1Q 70\n ip address 192.168.70.1 255.255.255.0\n ip helper-address 192.168.2.2\ninterface g1/0.80\n encapsulation dot1Q 80\n ip address 192.168.80.1 255.255.255.0\n ip helper-address 192.168.2.2\ninterface g1/0.99\n encapsulation dot1Q 99\n ip address 172.16.2.1 255.255.255.0\nend\nwrite memory"]],"show ip interface brief: both parents and 16 subinterfaces up/up. show ip route: 16 connected routes."]
+]],
+["5 DHCP",[
+["Router excluded ranges and pools","The router serves IT, HR, Finance, Sales. Option 43 tells the APs where the WLC is.",[["Router","ip dhcp excluded-address 10.10.10.1 10.10.10.10\nip dhcp excluded-address 10.10.20.1 10.10.20.20\nip dhcp excluded-address 10.10.30.1 10.10.30.20\nip dhcp excluded-address 10.10.40.1 10.10.40.40\nip dhcp pool IT-NET\n network 10.10.10.0 255.255.255.0\n default-router 10.10.10.1\n dns-server 192.168.4.2\n option 43 hex f104.c0a8.0302\nip dhcp pool HR-NET\n network 10.10.20.0 255.255.255.0\n default-router 10.10.20.1\n dns-server 192.168.4.2\n option 43 hex f104.c0a8.0302\nip dhcp pool FIN-NET\n network 10.10.30.0 255.255.255.0\n default-router 10.10.30.1\n dns-server 192.168.4.2\n option 43 hex f104.c0a8.0302\nip dhcp pool SALES-NET\n network 10.10.40.0 255.255.255.0\n default-router 10.10.40.1\n dns-server 192.168.4.2\n option 43 hex f104.c0a8.0302"]]],
+["DHCP-SERVER address first","Desktop, IP Configuration, Static: 192.168.2.2, mask 255.255.255.252, gateway 192.168.2.1, DNS 192.168.4.2."],
+["DHCP-SERVER pools","Services tab, DHCP, turn On. Delete the default pool, then add three pools. Mask 255.255.255.0, max users 200, DNS 192.168.4.2, WLC address 192.168.3.2.",[["Pools","CSD-NET:   gateway 192.168.60.1, start 192.168.60.11\nRISK-NET:  gateway 192.168.70.1, start 192.168.70.11\nLEGAL-NET: gateway 192.168.80.1, start 192.168.80.11"]],"show ip dhcp pool and show ip dhcp excluded-address match the brief. Server lists 3 pools. Do not make router pools for 60, 70, 80."]
+]],
+["6 Servers and DNS",[
+["Static addresses","Desktop, IP Configuration on each. Mask 255.255.255.252, DNS 192.168.4.2.",[["Table","DNS-SERVER  192.168.4.2  gw 192.168.4.1\nWEB-SERVER  192.168.5.2  gw 192.168.5.1\nSYSLOG      192.168.6.2  gw 192.168.6.1\nNET-CTRL    192.168.7.2  gw 192.168.7.1\nAD-DC       192.168.8.2  gw 192.168.8.1\nDHCP        192.168.2.2  gw 192.168.2.1 (done)\nWLC         192.168.3.2  gw 192.168.3.1 (Stage 10)"]]],
+["DNS records","DNS-SERVER, Services, DNS On. Add two A records:",[["Records","netadmin.auca.ac.rw  ->  192.168.5.2\n{I}.netadmin-f26  ->  192.168.4.2"]]],
+["Web services and portfolio","WEB-SERVER: HTTP On, leave the exam page untouched. DNS-SERVER: HTTP On, edit index.html with your full name, Student ID, programme, a short About me, and three things you learned in NetAdmin.","","nslookup {I}.netadmin-f26 gives 192.168.4.2. nslookup netadmin.auca.ac.rw gives 192.168.5.2. Both sites open (test by IP first if the name fails)."]
+]],
+["7 SSH and ACL",[
+["Management IPs","Switch SVI addresses (mask 255.255.255.0):",[["Table","CORE-1 172.16.1.11   ACC-1 172.16.1.12   ACC-2 172.16.1.13   gw 172.16.1.1\nCORE-2 172.16.2.11   ACC-3 172.16.2.12   ACC-4 172.16.2.13   SYS 172.16.2.14   gw 172.16.2.1"],["One switch (change the IP and gateway)","interface vlan 99\n ip address 172.16.1.11 255.255.255.0\n no shutdown\nexit\nip default-gateway 172.16.1.1"]]],
+["SSH on the router and all 7 switches","The hostname must already be set (Stage 1).",[["Every device","ip domain-name {I}.netadmin-f26\nusername {I} privilege 15 secret {I}#NetAdmin-f26\nenable secret {I}#NetAdmin-f26\ncrypto key generate rsa modulus 1024\nip ssh version 2\nline vty 0 15\n login local\n transport input ssh"]]],
+["Named ACL, applied last","Do this only after SSH works. Every device.",[["Every device","ip access-list standard {I}_IT-NET-ALLOWED\n permit 10.10.10.0 0.0.0.255\nline vty 0 15\n access-class {I}_IT-NET-ALLOWED in\nend\nwrite memory"]],"From an IT laptop, ssh -l {I} 172.16.1.11 works. From another department it fails. show ip ssh says version 2. show access-lists has hit counters."]
+]],
+["8 Time and logs",[
+["Servers","DHCP-SERVER: Services, NTP, On. SYSLOG-SERVER: Services, SYSLOG, On."],
+["Time and logging on router and 7 switches","Use the device own management IP as the source. Router uses Gi1/0.99, switches use vlan 99.",[["Every device","clock timezone CAT 2\nntp server 192.168.2.2\nservice timestamps log datetime localtime\nservice timestamps debug datetime localtime\nlogging host 192.168.6.2\nlogging trap informational\nlogging source-interface vlan 99\nlogin on-success log\nlogin on-failure log\narchive\n log config\n  logging enable\n  notify syslog"],["Router only: source interface","logging source-interface g1/0.99"]]],
+["Generate and save evidence","Wait with fast-forward for NTP. Then create one event of each kind: shut and restore a port, one good and one failed SSH login, one config change. Keep a copy of each for Video 3.",[["Check","show ntp status\nshow clock\nshow logging"]],"show ntp status says synchronized and show clock is Kigali time. SYSLOG-SERVER shows all event types with correct time and device name."]
+]],
+["9 RADIUS",[
+["AD-DC-SERVER: AAA, clients","Services, AAA On. Add one client per device: router, 7 switches, WLC. Name, IP the device really uses, secret {I}#NetAdmin-f26, ServerType Radius.",[["Client IPs","{I}-CORE-1 172.16.1.11   {I}-ACC-1 172.16.1.12   {I}-ACC-2 172.16.1.13\n{I}-CORE-2 172.16.2.11   {I}-ACC-3 172.16.2.12   {I}-ACC-4 172.16.2.13\n{I}-SYS 172.16.2.14   Router 192.168.8.1   WLC 192.168.3.2"]]],
+["Create the 15 accounts","User Setup. Password for all 15 is {I}#NetAdmin-f26. Usernames are lowercase.",[["Usernames","{ACC}"]]],
+["Switch and router AAA","Keep a console session open while you change AAA, so you cannot lock yourself out.",[["Router and every switch","aaa new-model\nradius-server host 192.168.8.2 key {I}#NetAdmin-f26\naaa authentication login default group radius local"]]],
+["WLC RADIUS and tests","WLC: add 192.168.8.2 as RADIUS authentication server with the same secret (Stage 10 uses it).","","SSH from an IT laptop with 3 different AD/DC usernames works. A wrong password fails. Both appear on SYSLOG-SERVER."]
+]],
+["10 WLC and APs",[
+["WLC management","Use model 2504 or 3504. Put it on SYS-SWC Fa0/3 in VLAN 3. Management IP:",[["WLC","IP 192.168.3.2   mask 255.255.255.252   gateway 192.168.3.1"]]],
+["APs join the WLC","Use LAP-PT or 3702i for all seven, cabled as in Stage 0. Each needs a DHCP address and the WLC address (option 43 and DHCP-SERVER pools). Set each Display Name, then wait for them to join.","","WLC lists all 7 APs joined with their names."],
+["WLANs","On the WLC: add RADIUS server 192.168.8.2 with your secret. Create 7 WLANs: IT-NET, HR-NET, FIN-NET, SALES-NET, CSD-NET, RISK-NET, LEGAL-NET. Security WPA2-Enterprise (802.1X), AES, RADIUS AD-DC-SERVER. Enable all.",[["Reminder","SSID = department name, no passphrases"]]],
+["Design decision (you must explain it)","Clients must keep their own department addressing. Decide how WLAN, WLC port and VLANs fit together: what the WLC port carries, and which VLANs exist on the upper switches where the WLC sits. Test it in Packet Tracer and say why you chose it in Video 2. I cannot confirm in PT which option your file accepts, so verify with a client.","","All 7 WLANs enabled. After Stage 11 the WLC lists clients."]
+]],
+["11 Laptops",[
+["Join each laptop","Config tab, Wireless0. Pick its department SSID, WPA2-Enterprise, username and password from your 15 accounts. Lowercase, typed exactly. Use all 15 formats across the 70 laptops (cycle 1 to 15 per department).",[["Password","{I}#NetAdmin-f26"]]],
+["Verify addressing","Desktop, Command Prompt on a laptop of every department.",[["Command","ipconfig"]],"Correct department subnet, gateway, DNS 192.168.4.2. WLC client list shows laptops with usernames. 169.254 means check association, account, WLAN, then DHCP."]
+]],
+["12 Controller",[
+["Address and access","NETWORK-CONTROLLER 192.168.7.2/30 gw 192.168.7.1. Open its management page from an IT laptop and set your credentials where allowed."],
+["Prepare devices","Allow the controller through the Named ACL if it blocks. Justify the exception in Video 3.",[["Every network device","ip access-list standard {I}_IT-NET-ALLOWED\n permit 192.168.7.2"]]],
+["Add everything and control","Add: router, 7 switches, WLC, 7 APs. Then make it list the 7 systems and 70 laptops. Do one control action (change a setting on a device).","","Inventory lists every device type with status. Your control action shows in the controller and on SYSLOG-SERVER."]
+]],
+["13 Tests",[
+["Tests 1 to 4 on a laptop of every department","Run on at least one laptop in each of the 7 departments.",[["Tests","ipconfig\nping (your gateway)\nBrowser: http://netadmin.auca.ac.rw\nBrowser: http://{I}.netadmin-f26"]]],
+["Tests 5 to 10 on every relevant device","The first ping often times out, so send it twice.",[["Tests","show clock (every network device)\nShut/restore a port and fail a login: see events on SYSLOG\nssh -l {f}.{l} 172.16.1.11 from IT (works on all 8 devices)\nSame from another department (refused on all 8)\nWLC monitor: 7 APs, 70 clients\nController inventory: every device with status"]],"All 10 steps pass. Save everything, then save the .pka."]
+]],
+["14 Videos",[
+["Rules for all three","1080p preferred, 720p minimum, MP4. Face in picture-in-picture throughout, your own voice. Start by saying your name, Student ID and video number with the title label visible. Teach like to a beginner. Configure one sample of each unique kind and say the rest follow the pattern. About 15 to 20 minutes each."],
+["Video 1: Basics, Video 2: DHCP, time, wireless","Video 1: cabling tour, VLANs on both cores, VTP server and client in both domains, Gi0/0.10, Gi1/0.2, Gi1/0.60, .99. Test: show vtp status and show vlan brief on every switch, show ip interface brief.\nVideo 2: one router pool, one DHCP-SERVER pool, how APs learn the WLC, NTP on one device, one AP joining, one WLAN, RADIUS link, one laptop joining, explain your WLAN and VLAN design. Test: ipconfig on a laptop of every department, show clock on every device, WLC lists all APs and clients."],
+["Video 3: Security, logging and control","SSH and Named ACL on one switch and the router, the AD/DC clients and 15 accounts, one syslog event of each kind, controller adding devices and one control action. Test: every Stage 13 test, SSH allowed and blocked, controller inventory showing every device."]
+]],
+["15 Submit",[
+["Save and name files","Save config on the router and all switches, then save the .pka. Close and reopen it to check.",[["Drive folder","{BASE}"],["Packet Tracer file","{PKA}"],["Video 1","{BASE}_VIDEO1.mp4"],["Video 2","{BASE}_VIDEO2.mp4"],["Video 3","{BASE}_VIDEO3.mp4"]]],
+["Upload and share","Create the Drive folder, upload the 3 videos and the .pka, wait for video processing. General access: Anyone with the link (Viewer). Open the link in a private window. Submit the folder link before Mon 16 Nov 2026, 11:59 PM. Drive records upload times, so finish uploading before then.","","Link works in a private window."]
+]]
+];
+var flat=[],st=[];S.forEach(function(s,si){st.push(flat.length);s[1].forEach(function(x,i){flat.push({si:si,t:x[0],d:x[1],c:x[2],p:x[3],k:si+"."+i})})});
+var K="netadmin-guide-v1",sv={done:{},pos:0};try{sv=JSON.parse(localStorage.getItem(K))||sv}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(sv))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function tok(s){return s.toLowerCase().replace(/[^a-z0-9]/g,"")}
+function cn(s){return s.trim().replace(/\s+/g,"_").replace(/[^A-Za-z0-9_-]/g,"")}
+function F(s){var I=$("i_id").value.replace(/[^A-Za-z0-9_-]/g,"")||"StudentID",f=tok($("i_f").value)||"firstname",l=tok($("i_l").value)||"surname";
+var nm=(cn($("i_f").value)&&cn($("i_l").value))?cn($("i_f").value)+"_"+cn($("i_l").value):"Your_Name",B=I+"_"+nm+"-NETADMIN-OCT-F26";
+var a=[f+"."+l,l+"."+f,f+"."+I,I+"."+f,l+"."+I,I+"."+l,f+"."+l+"."+I,I+"."+f+"."+l,l+"."+f+"."+I,I+"."+l+"."+f,f.charAt(0)+"."+l,l+"."+f.charAt(0),f+"."+l.charAt(0),l.charAt(0)+"."+f,l+I].map(function(x,i){return (i+1)+" "+x}).join("\n");
+return s.replace(/\{ACC\}/g,a).replace(/\{PKA\}/g,B+"_EXAM.pka").replace(/\{BASE\}/g,B).replace(/\{I\}/g,I).replace(/\{f\}/g,f).replace(/\{l\}/g,l)}
+function first(){for(var i=0;i<flat.length;i++)if(!sv.done[flat[i].k])return i;return flat.length-1}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function cp(t,b){var o=b.textContent;function ok(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1200)}
+function fb(){var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(a)}
+if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function render(){var s=flat[sv.pos],h="",fi=first();
+h+='<p class="stg">'+esc(S[s.si][0])+' &middot; step '+(sv.pos-st[s.si]+1)+' of '+S[s.si][1].length+'</p><h2>'+esc(s.t)+'</h2>';
+if(s.d)h+="<p>"+esc(F(s.d)).replace(/\n/g,"<br>")+"</p>";
+(s.c||[]).forEach(function(c,i){h+='<div class="pre"><b>'+esc(c[0])+'</b> <button class="cp" data-i="'+i+'">Copy</button><pre>'+esc(F(c[1]))+"</pre></div>"});
+if(s.p)h+='<div class="prove"><b>Prove it before moving on:</b> '+esc(F(s.p))+"</div>";
+h+='<label class="dn-row"><input type="checkbox" id="dn"'+(sv.done[s.k]?" checked":"")+'> I did this step</label>';
+$("step").innerHTML=h;
+[].forEach.call(document.querySelectorAll(".cp"),function(b){b.onclick=function(){cp(F(s.c[b.dataset.i][1]),b)}});
+$("dn").onchange=function(){sv.done[s.k]=this.checked;if(!this.checked)for(var i=sv.pos+1;i<flat.length;i++)delete sv.done[flat[i].k];save();render()};
+var n=flat.filter(function(x){return sv.done[x.k]}).length;
+$("bf").style.width=n/flat.length*100+"%";$("cnt").textContent=n+" of "+flat.length+" steps done";
+$("bk").disabled=sv.pos==0;$("nx").disabled=!sv.done[s.k]||sv.pos>=flat.length-1;$("nx").textContent=sv.pos>=flat.length-1?"Last step":"Next step";
+var c="";S.forEach(function(x,i){var all=x[1].every(function(y,j){return sv.done[i+"."+j]});c+='<button class="chip'+(i==s.si?" on":"")+(all?" dn":"")+'"'+(st[i]>fi?" disabled":"")+' data-s="'+i+'">'+esc(x[0])+"</button>"});
+$("chips").innerHTML=c;[].forEach.call(document.querySelectorAll(".chip"),function(b){b.onclick=function(){go(st[+b.dataset.s])}});
+var on=document.querySelector(".chip.on");if(on&&on.scrollIntoView)on.scrollIntoView({inline:"center",block:"nearest"});
+sv.pos=sv.pos;save()}
+function go(p){sv.pos=Math.max(0,Math.min(p,flat.length-1));render();window.scrollTo(0,0)}
+$("bk").onclick=function(){go(sv.pos-1)};$("nx").onclick=function(){go(sv.pos+1)};
+["i_id","i_f","i_l"].forEach(function(i){var e=$(i);try{var v=localStorage.getItem(K+i);if(v!==null)e.value=v}catch(x){}e.oninput=function(){try{localStorage.setItem(K+i,e.value)}catch(x){}render()}});
+if(sv.pos>first())sv.pos=first();render();
+</script></body></html>
